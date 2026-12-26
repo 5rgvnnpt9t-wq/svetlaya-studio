@@ -84,7 +84,7 @@ main{padding:30px 34px 90px;min-width:0}.top{display:flex;justify-content:space-
       </div>
       <div>
         <div class="field"><label>Ваше имя</label><input id="bookName" placeholder="Имя"></div>
-        <div class="field"><label>Номер телефона</label><input id="bookPhone" type="tel" placeholder="+7 ___ ___-__-__"></div>
+        <div class="field"><label>Номер телефона</label><input id="bookPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="+7 999 123-45-67"></div>
         <div class="notice">Предварительный расчёт предоплаты: новый клиент — 20%; постоянный клиент после 3 завершённых визитов — 10%. Точная сумма рассчитывается по правилам проекта после скидок, бонусов и сертификатов.</div>
         <button class="primary" onclick="createBooking()">Отправить запрос на запись</button>
         <p id="bookingResult" class="muted"></p>
@@ -173,17 +173,31 @@ function renderRequests(){
  target.innerHTML=items.slice().reverse().map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${r.name}</strong> · ${r.phone}<br><span class="muted">${r.service}<br>${r.date} в ${r.time} · ${r.master}<br>Статус: ${r.status}</span><div style="margin-top:8px"><button class="secondary" onclick="setStatus('${r.id}','На рассмотрении')">На рассмотрении</button> <button class="secondary" onclick="setStatus('${r.id}','Подтверждена')">Подтвердить</button> <button class="secondary" onclick="setStatus('${r.id}','Отклонена')">Отклонить</button></div></div>`).join("");
 }
 function setStatus(id,status){const items=getRequests();const item=items.find(x=>x.id===id);if(item){item.status=status;saveRequests(items);renderRequests();}}
+const phoneInput=document.getElementById("bookPhone");
+function formatRussianPhone(value){
+ let digits=String(value||"").replace(/\D/g,"");
+ if(digits.startsWith("7")||digits.startsWith("8")) digits=digits.slice(1);
+ digits=digits.slice(0,10);
+ const a=digits.slice(0,3), b=digits.slice(3,6), c=digits.slice(6,8), d=digits.slice(8,10);
+ return "+7"+(a?" "+a:"")+(b?" "+b:"")+(c?"-"+c:"")+(d?"-"+d:"");
+}
+phoneInput.addEventListener("focus",()=>{if(!phoneInput.value)phoneInput.value="+7 ";});
+phoneInput.addEventListener("input",()=>{phoneInput.value=formatRussianPhone(phoneInput.value);});
+phoneInput.addEventListener("blur",()=>{if(phoneInput.value==="+7")phoneInput.value="";});
 function createBooking(){
  const name=document.getElementById("bookName").value.trim(), phone=document.getElementById("bookPhone").value.trim(), date=document.getElementById("bookDate").value;
  const service=document.getElementById("bookService").value, master=document.getElementById("bookMaster").value, time=document.getElementById("bookTime").value;
  const out=document.getElementById("bookingResult");
  if(!name||!phone||!date){out.textContent="Заполните имя, телефон и дату.";return;}
+ const phoneDigits=phone.replace(/\D/g,"");
+ if(phoneDigits.length!==11||!phoneDigits.startsWith("7")){out.textContent="Введите корректный номер: +7 и 10 цифр.";return;}
+ const normalizedPhone="+"+phoneDigits;
  const d=new Date(date+"T12:00:00");
  if(d.getDay()===0){out.textContent="Воскресенье — выходной. Выберите другой день.";return;}
  const today=new Date();today.setHours(0,0,0,0);
  if(d<today){out.textContent="Нельзя выбрать дату в прошлом.";return;}
  const items=getRequests();
- items.push({id:String(Date.now()),name,phone,date,service,master,time,status:"Новая заявка"});
+ items.push({id:String(Date.now()),name,phone:normalizedPhone,date,service,master,time,status:"Новая заявка"});
  saveRequests(items);
  out.innerHTML='<span class="success">Заявка сохранена в демонстрационном прототипе.</span> Откройте раздел «Заявки на запись», чтобы увидеть её.';
  document.getElementById("bookName").value="";document.getElementById("bookPhone").value="";
