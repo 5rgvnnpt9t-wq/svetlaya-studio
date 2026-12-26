@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eee9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Светлая студия красоты — прототип</title>
+<style>
+:root{--bg:#f7f2ef;--paper:#fffdfb;--pink:#d9b8bd;--pink2:#ead5d6;--gold:#b89a61;--ink:#403b39;--muted:#837a76;--line:#eee4df;--green:#718675}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr;background:var(--paper);box-shadow:0 12px 50px #5a44301a}
+aside{background:#f4e9e7;padding:28px 18px;border-right:1px solid var(--line)}
+.brand{font-family:Georgia,serif;font-size:23px;line-height:1.15;color:#5a4846;margin-bottom:6px}.sub{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+nav{display:grid;gap:7px;margin-top:35px}nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:12px;color:#625956}nav button.active,nav button:hover{background:#fffaf8;color:#684e50}
+main{padding:30px 34px 90px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.top h1{font:30px Georgia,serif;margin:5px 0}.avatar{border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:#fff}
+.hero{background:linear-gradient(120deg,#f1dfdd,#f8eee8 62%,#e9dfd1);border-radius:20px;padding:28px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;overflow:hidden}
+.hero h2{font:30px Georgia,serif;margin:0 0 8px;max-width:420px}.hero p{color:#665b57;max-width:430px;margin:0 0 18px}.hero-mark{font:italic 48px Georgia;color:#b89a6170;padding:0 18px}
+.primary{border:0;background:#9f777b;color:white;padding:11px 18px;border-radius:24px}.secondary{border:1px solid var(--pink);background:#fffaf8;color:#75585b;padding:10px 16px;border-radius:24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{font:23px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile,.panel,.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.tile strong{display:block;font:22px Georgia,serif;margin:7px 0}.tile span{font-size:13px;color:var(--muted)}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chip{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:20px;color:#716663}.chip.active{background:#ead5d6;border-color:#ead5d6;color:#60494b}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.service{display:flex;justify-content:space-between;gap:12px;align-items:center}.service h3{font-size:15px;margin:0 0 4px}.price{white-space:nowrap;font-weight:600;color:#89696d}
+.booking{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink)}
+.notice{background:#f8f0ed;border-radius:12px;padding:13px;color:#725e5a;font-size:13px;margin:14px 0}
+.table{width:100%;border-collapse:collapse}.table td,.table th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}.table th{color:var(--muted);font-weight:500}
+.hidden{display:none!important}.success{color:var(--green);font-weight:600}.footer-note{font-size:12px;color:var(--muted);margin-top:24px}
+.mobile-nav{display:none}
+@media(max-width:760px){.app{display:block}aside{display:none}main{padding:22px 16px 95px}.top h1{font-size:25px}.hero{padding:22px}.hero h2{font-size:25px}.hero-mark{display:none}.tiles{grid-template-columns:1fr 1fr}.services{grid-template-columns:1fr}.booking{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffdfb;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px;z-index:5}.mobile-nav button{border:0;background:none;color:#766a66;font-size:11px}.mobile-nav button span{display:block;font-size:18px}.mobile-nav button.active{color:#986f75}}
+@media(min-width:761px){.mobile-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">Светлая студия<br>красоты</div><div class="sub">beauty studio</div>
+  <nav id="sideNav">
+    <button class="active" data-page="home">Главная</button>
+    <button data-page="catalog">Услуги и цены</button>
+    <button data-page="booking">Онлайн-запись</button>
+    <button data-page="client">Кабинет клиента</button>
+    <button data-page="master">Кабинет мастера</button>
+    <button data-page="owner">Кабинет владельца</button>
+    <button data-page="requests">Заявки на запись</button>
+  </nav>
+  <p class="footer-note">Москва · ₽<br>Пн–Сб, 11:00–21:00<br>Воскресенье — выходной<br><br>Версия 0.2 · прототип</p>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">пространство заботы о себе</div><h1 id="pageTitle">Добро пожаловать</h1></div><div class="avatar">♡ <span class="muted">Мой кабинет</span></div></header>
+
+<section id="home" class="page">
+  <div class="hero"><div><div class="eyebrow">ваша красота — в заботливых руках</div><h2>Время уделить внимание себе</h2><p>Выберите услугу, мастера и удобное время. Мы позаботимся об остальном.</p><button class="primary" onclick="showPage('booking')">Записаться онлайн</button></div><div class="hero-mark">Beauty<br>is care</div></div>
+  <div class="section-head"><h2>Студия в цифрах</h2><span class="muted">Демонстрационный прототип</span></div>
+  <div class="tiles">
+    <div class="tile"><span>Категории услуг</span><strong>4</strong><span>Волосы · ресницы · ногти · косметология</span></div>
+    <div class="tile"><span>График студии</span><strong>11–21</strong><span>Понедельник — суббота</span></div>
+    <div class="tile"><span>Предоплата</span><strong>10–20%</strong><span>В зависимости от статуса клиента</span></div>
+  </div>
+  <div class="section-head"><h2>Популярные направления</h2><button class="secondary" onclick="showPage('catalog')">Весь прайс</button></div>
+  <div class="tiles">
+    <div class="tile">✧ <strong>Восстановление волос</strong><span>Уход и реконструкция</span></div>
+    <div class="tile">✧ <strong>Наращивание ресниц</strong><span>Классика и объёмы</span></div>
+    <div class="tile">✧ <strong>Маникюр</strong><span>Уход и моделирование</span></div>
+  </div>
+</section>
+
+<section id="catalog" class="page hidden">
+  <div class="muted">Утверждённый текстовый прайс проекта · цены в рублях</div>
+  <div class="categories" id="categoryButtons"></div>
+  <div class="services" id="serviceList"></div>
+  <div class="notice">Окончательная стоимость отдельных услуг «от» уточняется мастером после консультации. Для наращивания волос цена указана за прядь, если не указано иное.</div>
+</section>
+
+<section id="booking" class="page hidden">
+  <div class="panel">
+    <div class="booking">
+      <div>
+        <div class="field"><label>Услуга</label><select id="bookService"></select></div>
+        <div class="field"><label>Мастер</label><select id="bookMaster"><option>Светлана</option><option>Мастер 2</option><option>Мастер 3</option></select></div>
+        <div class="field"><label>Дата</label><input id="bookDate" type="date"></div>
+        <div class="field"><label>Время</label><select id="bookTime"><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Ваше имя</label><input id="bookName" placeholder="Имя"></div>
+        <div class="field"><label>Номер телефона</label><input id="bookPhone" type="tel" placeholder="+7 ___ ___-__-__"></div>
+        <div class="notice">Предварительный расчёт предоплаты: новый клиент — 20%; постоянный клиент после 3 завершённых визитов — 10%. Точная сумма рассчитывается по правилам проекта после скидок, бонусов и сертификатов.</div>
+        <button class="primary" onclick="createBooking()">Отправить запрос на запись</button>
+        <p id="bookingResult" class="muted"></p>
+      </div>
+    </div>
+  </div>
+  <div class="notice">Демонстрационный режим: заявка сохранится в браузере на этом устройстве и появится в разделе «Заявки на запись». Она не отправляется мастеру и не подтверждает реальную запись.</div>
+</section>
+
+<section id="client" class="page hidden">
+  <div class="tiles">
+    <div class="tile"><span>Мои записи</span><strong>—</strong><span>После подключения базы данных здесь появятся записи</span></div>
+    <div class="tile"><span>Бонусный баланс</span><strong>—</strong><span>Будет отображаться после подключения программы лояльности</span></div>
+  </div>
+  <div class="section-head"><h2>Возможности кабинета</h2></div>
+  <div class="panel"><p>История услуг и предпочтений · любимые мастера · просмотр свободных дат · повторная запись только после подтверждения клиента.</p><p class="muted">Вход по номеру телефона и одноразовому SMS-коду будет подключён на следующем техническом этапе.</p></div>
+</section>
+
+<section id="master" class="page hidden">
+  <div class="section-head"><h2>Рабочее пространство мастера</h2></div>
+  <div class="tiles">
+    <div class="tile"><span>Моё расписание</span><strong>Сегодня</strong><span>Записи и рабочие интервалы</span></div>
+    <div class="tile"><span>Мои финансы</span><strong>Закрытый доступ</strong><span>Только собственные финансовые данные</span></div>
+    <div class="tile"><span>Материалы</span><strong>Склад / свои</strong><span>Раздельный учёт источника материалов</span></div>
+  </div>
+  <div class="notice">Права доступа должны проверяться сервером при каждом запросе. В прототипе авторизация и разграничение данных ещё не реализованы.</div>
+</section>
+
+<section id="requests" class="page hidden">
+  <div class="section-head"><h2>Заявки на запись</h2><span class="muted">Сохранены на этом устройстве</span></div>
+  <div class="panel"><div id="requestList" class="muted">Пока заявок нет.</div></div>
+  <div class="notice">Заявки хранятся локально в браузере. Для общей работы клиентов, мастеров и владельца потребуется серверная база данных.</div>
+</section>
+<section id="owner" class="page hidden">
+  <div class="tiles">
+    <div class="tile"><span>Записи студии</span><strong>Все мастера</strong><span>Единое расписание и управление</span></div>
+    <div class="tile"><span>Финансы</span><strong>Полный обзор</strong><span>Платежи, возвраты, аренда и отчёты</span></div>
+    <div class="tile"><span>Управление</span><strong>Полный контроль</strong><span>Пользователи, роли, услуги и настройки</span></div>
+  </div>
+  <div class="section-head"><h2>Контрольные правила проекта</h2></div>
+  <div class="panel">
+    <table class="table"><tr><th>Параметр</th><th>Настройка</th></tr>
+      <tr><td>Рабочие дни</td><td>Пн–Сб, 11:00–21:00</td></tr>
+      <tr><td>Выходной по умолчанию</td><td>Воскресенье</td></tr>
+      <tr><td>Перерыв</td><td>20 минут</td></tr>
+      <tr><td>Буфер между записями</td><td>15 минут на мастера</td></tr>
+      <tr><td>Новая бронь без оплаты</td><td>30 минут</td></tr>
+      <tr><td>Напоминание</td><td>За 24 часа</td></tr>
+    </table>
+  </div>
+</section>
+</main>
+<div class="mobile-nav">
+  <button class="active" data-page="home"><span>⌂</span>Главная</button>
+  <button data-page="catalog"><span>✧</span>Услуги</button>
+  <button data-page="booking"><span>＋</span>Запись</button>
+  <button data-page="client"><span>♡</span>Кабинет</button>
+</div>
+</div>
+<script>
+const data=[
+["Волосы","Холодное восстановление","4 000 / 6 000 ₽"],["Волосы","Ботокс","6 000 / 8 000 ₽"],["Волосы","Кератин","7 000 / 9 000 ₽"],["Волосы","Нанопластика","8 500 / 11 000 ₽"],["Волосы","Глубокая реконструкция","5 500 / 7 500 ₽"],["Волосы","Пилинг кожи головы","2 000 ₽"],["Волосы","Экспресс-уход","2 500 ₽"],["Волосы","Коррекция длины","1 000 ₽"],["Наращивание волос","Капсульное наращивание","100 ₽ / прядь"],["Наращивание волос","Коррекция","130 ₽ / прядь"],["Наращивание волос","Снятие","30 ₽ / прядь"],["Наращивание волос","Перекапсуляция","35 ₽ / прядь"],["Наращивание волос","Распутывание волос","от 2 500 ₽"],["Наращивание волос","Подбор волос","Бесплатно при предоплате"],["Наращивание волос","Отдельная консультация","500 ₽"],["Ресницы","Наращивание 1D","3 500 ₽"],["Ресницы","Наращивание 2D","4 500 ₽"],["Ресницы","Наращивание 3D","5 500 ₽"],["Ресницы","Эффекты","+500 ₽"],["Ресницы","Коррекция","от 2 800 ₽"],["Ресницы","Снятие","900 ₽"],["Ногти","Маникюр без покрытия","2 000 ₽"],["Ногти","Маникюр с гель-лаком","3 000 ₽"],["Ногти","Укрепление","3 800 ₽"],["Ногти","Наращивание ногтей","5 500 ₽"],["Ногти","Коррекция ногтей","4 500 ₽"],["Ногти","Дизайн 10 ногтей","от 500 ₽"],["Ногти","Снятие покрытия","700 ₽"],["Ногти","Мужской маникюр","2 200 ₽"],["Косметология","Альгинатная маска","1 800 ₽"],["Косметология","Кислородная маска","1 500 ₽"],["Косметология","Комплексный уход","4 500 ₽"],["Косметология","Поверхностный пилинг","от 3 800 ₽"],["Косметология","Ультразвуковая чистка","4 000 ₽"],["Косметология","Микротоки","4 500 ₽"],["Косметология","RF-лифтинг","6 000 ₽"],["Косметология","Geneo","8 500 ₽"]
+];
+let active="Все";
+function renderCatalog(){
+ const cats=["Все",...new Set(data.map(x=>x[0]))];
+ document.getElementById("categoryButtons").innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" onclick="active='${c}';renderCatalog()">${c}</button>`).join("");
+ const rows=data.filter(x=>active==="Все"||x[0]===active);
+ document.getElementById("serviceList").innerHTML=rows.map(x=>`<div class="service"><div><h3>${x[1]}</h3><span class="muted">${x[0]}</span></div><div class="price">${x[2]}</div></div>`).join("");
+ document.getElementById("bookService").innerHTML=data.map(x=>`<option>${x[1]} — ${x[2]}</option>`).join("");
+}
+function showPage(p){
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(p).classList.remove("hidden");
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+ const titles={home:"Добро пожаловать",catalog:"Услуги и цены",booking:"Онлайн-запись",client:"Кабинет клиента",master:"Кабинет мастера",owner:"Кабинет владельца",requests:"Заявки на запись"};
+ document.getElementById("pageTitle").textContent=titles[p];
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function getRequests(){try{return JSON.parse(localStorage.getItem("svet_requests")||"[]")}catch(e){return []}}
+function saveRequests(items){localStorage.setItem("svet_requests",JSON.stringify(items))}
+function renderRequests(){
+ const items=getRequests(), target=document.getElementById("requestList");
+ if(!items.length){target.textContent="Пока заявок нет.";return;}
+ target.innerHTML=items.slice().reverse().map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${r.name}</strong> · ${r.phone}<br><span class="muted">${r.service}<br>${r.date} в ${r.time} · ${r.master}<br>Статус: ${r.status}</span><div style="margin-top:8px"><button class="secondary" onclick="setStatus('${r.id}','На рассмотрении')">На рассмотрении</button> <button class="secondary" onclick="setStatus('${r.id}','Подтверждена')">Подтвердить</button> <button class="secondary" onclick="setStatus('${r.id}','Отклонена')">Отклонить</button></div></div>`).join("");
+}
+function setStatus(id,status){const items=getRequests();const item=items.find(x=>x.id===id);if(item){item.status=status;saveRequests(items);renderRequests();}}
+function createBooking(){
+ const name=document.getElementById("bookName").value.trim(), phone=document.getElementById("bookPhone").value.trim(), date=document.getElementById("bookDate").value;
+ const service=document.getElementById("bookService").value, master=document.getElementById("bookMaster").value, time=document.getElementById("bookTime").value;
+ const out=document.getElementById("bookingResult");
+ if(!name||!phone||!date){out.textContent="Заполните имя, телефон и дату.";return;}
+ const d=new Date(date+"T12:00:00");
+ if(d.getDay()===0){out.textContent="Воскресенье — выходной. Выберите другой день.";return;}
+ const today=new Date();today.setHours(0,0,0,0);
+ if(d<today){out.textContent="Нельзя выбрать дату в прошлом.";return;}
+ const items=getRequests();
+ items.push({id:String(Date.now()),name,phone,date,service,master,time,status:"Новая заявка"});
+ saveRequests(items);
+ out.innerHTML='<span class="success">Заявка сохранена в демонстрационном прототипе.</span> Откройте раздел «Заявки на запись», чтобы увидеть её.';
+ document.getElementById("bookName").value="";document.getElementById("bookPhone").value="";
+}
+renderCatalog();renderRequests();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
+</script>
+</body></html>

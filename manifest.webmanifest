@@ -1,0 +1,19 @@
+{
+  "name": "Светлая студия красоты",
+  "short_name": "Светлая студия",
+  "description": "Прототип приложения для записи и управления студией красоты",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2ef",
+  "theme_color": "#f5eee9",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
