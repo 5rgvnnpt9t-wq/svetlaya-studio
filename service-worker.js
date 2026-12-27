@@ -1,5 +1,5 @@
-const CACHE_NAME = 'svetlaya-studio-v7';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const CACHE_NAME = 'svetlaya-studio-v17';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './assets/next-appointment.jpg', './assets/online-booking.jpg', './assets/pending.jpg', './assets/catalog.jpg', './assets/requests.jpg', './assets/team.jpg', './assets/finance.jpg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
   self.skipWaiting();
