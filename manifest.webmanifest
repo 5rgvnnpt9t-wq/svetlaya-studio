@@ -1,9 +1,0 @@
-{
-  "name": "Светлая студия красоты",
-  "short_name": "Светлая студия",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#eeece7",
-  "theme_color": "#eeece7",
-  "lang": "ru"
-}
