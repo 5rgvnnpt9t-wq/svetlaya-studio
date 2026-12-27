@@ -84,7 +84,7 @@ main{padding:30px 34px 90px;min-width:0}.top{display:flex;justify-content:space-
       </div>
       <div>
         <div class="field"><label>Ваше имя</label><input id="bookName" placeholder="Имя"></div>
-        <div class="field"><label>Номер телефона</label><input id="bookPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="+7 999 123-45-67"></div>
+        <div class="field"><label>Номер телефона</label><input id="bookPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" value="+7 " placeholder="+7 999 123-45-67"></div>
         <div class="notice">Предварительный расчёт предоплаты: новый клиент — 20%; постоянный клиент после 3 завершённых визитов — 10%. Точная сумма рассчитывается по правилам проекта после скидок, бонусов и сертификатов.</div>
         <button class="primary" onclick="createBooking()">Отправить запрос на запись</button>
         <p id="bookingResult" class="muted"></p>
@@ -178,12 +178,33 @@ function formatRussianPhone(value){
  let digits=String(value||"").replace(/\D/g,"");
  if(digits.startsWith("7")||digits.startsWith("8")) digits=digits.slice(1);
  digits=digits.slice(0,10);
- const a=digits.slice(0,3), b=digits.slice(3,6), c=digits.slice(6,8), d=digits.slice(8,10);
- return "+7"+(a?" "+a:"")+(b?" "+b:"")+(c?"-"+c:"")+(d?"-"+d:"");
+ let result="+7";
+ if(digits.length>0) result+=" "+digits.slice(0,3);
+ if(digits.length>3) result+=" "+digits.slice(3,6);
+ if(digits.length>6) result+="-"+digits.slice(6,8);
+ if(digits.length>8) result+="-"+digits.slice(8,10);
+ return result;
 }
-phoneInput.addEventListener("focus",()=>{if(!phoneInput.value)phoneInput.value="+7 ";});
-phoneInput.addEventListener("input",()=>{phoneInput.value=formatRussianPhone(phoneInput.value);});
-phoneInput.addEventListener("blur",()=>{if(phoneInput.value==="+7")phoneInput.value="";});
+phoneInput.addEventListener("focus",()=>{
+ if(!phoneInput.value) phoneInput.value="+7 ";
+ if(phoneInput.setSelectionRange) phoneInput.setSelectionRange(phoneInput.value.length,phoneInput.value.length);
+});
+phoneInput.addEventListener("keydown",(event)=>{
+ const start=phoneInput.selectionStart||0;
+ const end=phoneInput.selectionEnd||0;
+ if((event.key==="Backspace"||event.key==="Delete") && start<=3 && end<=3){
+  event.preventDefault();
+  if(phoneInput.setSelectionRange) phoneInput.setSelectionRange(3,3);
+ }
+});
+phoneInput.addEventListener("input",()=>{
+ const digits=phoneInput.value.replace(/\D/g,"");
+ phoneInput.value=formatRussianPhone(digits);
+ if(phoneInput.setSelectionRange) phoneInput.setSelectionRange(phoneInput.value.length,phoneInput.value.length);
+});
+phoneInput.addEventListener("blur",()=>{
+ if(phoneInput.value.replace(/\D/g,"")==="7") phoneInput.value="";
+});
 function createBooking(){
  const name=document.getElementById("bookName").value.trim(), phone=document.getElementById("bookPhone").value.trim(), date=document.getElementById("bookDate").value;
  const service=document.getElementById("bookService").value, master=document.getElementById("bookMaster").value, time=document.getElementById("bookTime").value;
